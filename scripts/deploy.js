@@ -1,8 +1,17 @@
 async function main() {
-  console.log("Deploying ArtDIDRegistry to Besu...");
+  console.log("Deploying ArtDIDRegistry...");
+  
+  // Hardhat will use the besu network configuration automatically
+  const [deployer] = await ethers.getSigners();
+  console.log("Deploying with account:", deployer.address);
   
   const ArtDIDRegistry = await ethers.getContractFactory("ArtDIDRegistry");
+  
+  console.log("Deploying contract...");
   const registry = await ArtDIDRegistry.deploy();
+  
+  console.log("Transaction hash:", registry.deploymentTransaction().hash);
+  console.log("Waiting for deployment...");
   
   await registry.waitForDeployment();
   const address = await registry.getAddress();
